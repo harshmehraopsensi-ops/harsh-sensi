@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>harsh.sensi</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 10px;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      background: black;
+      overflow-x: hidden;
+    }
+
+    /* 🔥 Moving glow background */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      animation: move 6s infinite alternate;
+    }
+
+    body::before {
+      background: lime;
+      top: 0;
+      left: 0;
+    }
+
+    body::after {
+      background: cyan;
+      bottom: 0;
+      right: 0;
+      animation-delay: 3s;
+    }
+
+    @keyframes move {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(300px, 400px);
+      }
+    }
+
+    h1 {
+      color: lime;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px lime; }
+      to { text-shadow: 0 0 20px cyan; }
+    }
+
+    .box {
+      border: 1px solid white;
+      margin: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.6);
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      padding: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<h1>🔥 HARSH.SENSI 🔥</h1>
+
+<div class="box">
+  <h2>Free Fire Sensitivity</h2>
+  <p>GENREAL: 200</p>
+  <p>Red Dot: 90</p>
+  <p>2x Scope: 80</p>
+  <p>4x Scope: 75</p>
+  <p>AWM Scope: 50</p>
+  <p>Free Look: 90</p>
+  <P> 45% fire button size must</P>
+</div>
+
+<div class="box">
+  <h2>Gameplay Tips</h2>
+  <ul>
+    <li>Aim at head level</li>
+    <li>Use drag shot</li>
+    <li>Keep moving</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h2>Shizuku Setup</h2>
+  <p>1. Install Shizuku</p>
+  <p>2. Enable Developer Options</p>
+  <p>3. Enable USB Debugging</p>
+  <p>4. Start using Wireless Debugging</p>
+</div>
+
+<div class="box">
+  <h2>ADB Command</h2>
+  <p id="cmd">
+settings put global activity_manager_constants max_cached_processes=6 &&
+settings put global background_process_limit 1 &&
+settings put global debug.sf.disable_backpressure 1 &&
+settings put global dev.pm.dyn_samplingrate 1 &&
+settings put global game_auto_temperature_control 0 &&
+settings put global windowsmgr.max_events_per_sec 180 &&
+settings put system pointer_speed 7
+  </p>
+  <h3>Just copy this CMD and paste in ADB shell</h3>
+  <button onclick="copyCmd()">Copy Command</button>
+</div>
+
+<script>
+function copyCmd() {
+  var text = document.getElementById("cmd").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Copied!");
+}
+</script>
+
+</body>
+</html>
